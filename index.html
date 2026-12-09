@@ -2,118 +2,80 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <title>LOUP SOLITAIRE TUNNEL</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #07111f;
-      color: white;
-    }
-    header {
-      padding: 25px 15px;
-      text-align: center;
-      background: #101f33;
-      border-bottom: 2px solid #00c8a0;
-    }
-    .logo { font-size: 45px; }
-    h1 { font-size: 23px; color: #00e0ad; }
-    main { padding: 20px; max-width: 500px; margin: auto; }
-    .card {
-      background: #14253a;
-      padding: 20px;
-      border-radius: 15px;
-      margin-bottom: 18px;
-    }
-    .status { color: #ffbd59; font-weight: bold; }
-    select, button {
-      width: 100%;
-      padding: 14px;
-      border-radius: 9px;
-      border: none;
-      margin-top: 12px;
-      font-size: 16px;
-    }
-    select { background: #233952; color: white; }
-    button {
-      background: #00c8a0;
-      color: #06151c;
-      font-weight: bold;
-    }
-    .stats { display: flex; justify-content: space-between; gap: 10px; }
-    .stats div { background: #203750; padding: 12px; border-radius: 9px; flex: 1; }
-    small { color: #a9bdcf; }
-    footer { text-align: center; padding: 20px; color: #91a5b8; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOUP SOLITAIRE TUNNEL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="logo">🐺</div>
-    <h1>LOUP SOLITAIRE TUNNEL</h1>
-    <small>Votre espace de connexion VPN</small>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2>Connexion</h2>
-      <p>État : <span class="status" id="status">Déconnecté</span></p>
-      <label for="server">Choisir un serveur</label>
-      <select id="server">
-        <option>États-Unis</option>
-        <option>France</option>
-        <option>Allemagne</option>
-      </select>
-      <button onclick="connect()">CONNECTER</button>
-      <button onclick="disconnect()" style="background:#e05b66;color:white">DÉCONNECTER</button>
-      <p><small id="message">Aucun tunnel VPN actif.</small></p>
+<header>
+    <h1>🐺 LOUP SOLITAIRE TUNNEL</h1>
+    <p>SECURE VPN DASHBOARD</p>
+</header>
+
+<main class="container">
+
+    <section class="card status">
+        <h2>État de connexion</h2>
+        <div class="status-circle" id="status">
+            OFFLINE
+        </div>
+        <button id="btn" onclick="toggleVPN()">
+            CONNECTER
+        </button>
     </section>
 
     <section class="card">
-      <h3>Tableau de consommation</h3>
-      <div class="stats">
-        <div>Envoi<br><strong>0 MB</strong></div>
-        <div>Réception<br><strong>0 MB</strong></div>
-      </div>
+        <h2>🌍 Serveurs VPN</h2>
+        <select id="server">
+            <option>États-Unis</option>
+            <option>France</option>
+            <option>Allemagne</option>
+            <option>Pays-Bas</option>
+        </select>
     </section>
 
     <section class="card">
-      <h3>Présentation IP</h3>
-      <p>IP publique : <strong id="ip">Non vérifiée</strong></p>
-      <small>Cette page ne modifie pas ton adresse IP.</small>
+        <h2>📡 Informations IP</h2>
+        <div class="stat">
+            <span>Adresse IP</span>
+            <strong id="ip">Non vérifiée</strong>
+        </div>
+        <button onclick="checkIP()">VÉRIFIER MON IP</button>
     </section>
 
     <section class="card">
-      <h3>Statistiques</h3>
-      <p>Durée : <strong id="duration">00:00:00</strong></p>
-      <p>Serveur : <strong id="selected">Aucun</strong></p>
+        <h2>📊 Consommation</h2>
+        <div class="stat">
+            <span>Téléchargement</span>
+            <strong>0 MB</strong>
+        </div>
+        <div class="stat">
+            <span>Envoi</span>
+            <strong>0 MB</strong>
+        </div>
+        <div class="stat">
+            <span>Durée</span>
+            <strong id="duration">00:00</strong>
+        </div>
     </section>
-  </main>
 
-  <footer>© 2026 LOUP SOLITAIRE TUNNEL</footer>
+    <section class="card">
+        <h2>⚙️ Protocole</h2>
+        <div class="stat">
+            <span>Technologie</span>
+            <strong>VMess + TLS</strong>
+        </div>
+    </section>
 
-  <script>
-    let start = null;
-    let timer = null;
+</main>
 
-    function connect() {
-      document.getElementById("status").textContent = "Mode démo";
-      document.getElementById("selected").textContent =
-        document.getElementById("server").value;
-      document.getElementById("message").textContent =
-        "Interface de démonstration : aucun tunnel VPN réel.";
-    }
+<footer>
+    🐺 LOUP SOLITAIRE TUNNEL © 2026
+</footer>
 
-    function disconnect() {
-      document.getElementById("status").textContent = "Déconnecté";
-      document.getElementById("message").textContent =
-        "Aucun tunnel VPN actif.";
-      document.getElementById("selected").textContent = "Aucun";
-    }
-  </script>
 </body>
-  </html>
-      
+      </html>
+  
